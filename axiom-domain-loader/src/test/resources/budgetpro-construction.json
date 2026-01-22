@@ -1,0 +1,28 @@
+{
+  "id": "budgetpro-construction",
+  "version": "1.0.0",
+  "name": "BudgetPro Construction Roadmap",
+  "description": "Canonical roadmap for BudgetPro construction domain validation",
+  "modules": [
+    {
+      "name": "domain",
+      "path": "src/main/java/com/budgetpro/domain/**",
+      "description": "Domain layer containing business logic"
+    },
+    {
+      "name": "infrastructure",
+      "path": "src/main/java/com/budgetpro/infrastructure/**",
+      "description": "Infrastructure layer for external integrations"
+    },
+    {
+      "name": "application",
+      "path": "src/main/java/com/budgetpro/application/**",
+      "description": "Application layer for use cases"
+    },
+    {
+      "name": "presentation",
+      "path": "src/main/java/com/budgetpro/presentation/**",
+      "description": "Presentation layer for user interface"
+    }
+  ]
+}
