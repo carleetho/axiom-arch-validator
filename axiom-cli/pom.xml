@@ -22,10 +22,32 @@
             <groupId>io.axiom</groupId>
             <artifactId>axiom-core</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.axiom</groupId>
+            <artifactId>axiom-repo-connector</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.axiom</groupId>
+            <artifactId>axiom-domain-loader</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         
         <dependency>
             <groupId>info.picocli</groupId>
             <artifactId>picocli</artifactId>
+        </dependency>
+
+        <!-- Testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 </project>
