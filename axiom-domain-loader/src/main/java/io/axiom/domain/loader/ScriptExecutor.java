@@ -55,6 +55,9 @@ public class ScriptExecutor {
         }
 
         List<String> command = new ArrayList<>();
+        if (script.scriptName().endsWith(".sh")) {
+            command.add("/bin/bash");
+        }
         command.add(script.scriptPath().toAbsolutePath().toString());
         command.addAll(args);
 
