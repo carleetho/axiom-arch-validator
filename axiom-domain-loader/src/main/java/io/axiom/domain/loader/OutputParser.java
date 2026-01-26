@@ -52,7 +52,22 @@ public class OutputParser {
             return;
         }
 
-        JsonNode root = objectMapper.readTree(result.stdout());
+        JsonNode root;
+        try {
+            root = objectMapper.readTree(result.stdout());
+        } catch (Exception e) {
+            // Fallback: treat as plain text lines for discovery
+            if (type == ScriptType.DOMAIN_DISCOVERY) {
+                String[] lines = result.stdout().split("\\r?\\n");
+                for (String line : lines) {
+                    if (!line.trim().isEmpty()) {
+                        report.addDiscovery(line.trim());
+                    }
+                }
+                return;
+            }
+            throw e;
+        }
 
         switch (type) {
             case DOMAIN_DISCOVERY:

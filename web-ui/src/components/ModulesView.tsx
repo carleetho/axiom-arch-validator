@@ -20,56 +20,7 @@ interface Module {
   };
 }
 
-const modules: Module[] = [
-  {
-    name: 'Inventario',
-    code: 'inventario',
-    isActive: true,
-    activeTask: 'REQ-3/Task-4',
-    lastAudit: '2026-01-25 12:15:00',
-    artefactSummary: {
-      active: 5,
-      consumed: 8,
-      historical: 12,
-    },
-  },
-  {
-    name: 'RRHH (Recursos Humanos)',
-    code: 'rrhh',
-    isActive: false,
-    activeTask: null,
-    lastAudit: '2026-01-24 16:30:00',
-    artefactSummary: {
-      active: 3,
-      consumed: 4,
-      historical: 7,
-    },
-  },
-  {
-    name: 'Compras',
-    code: 'compras',
-    isActive: false,
-    activeTask: null,
-    lastAudit: '2026-01-23 09:45:00',
-    artefactSummary: {
-      active: 2,
-      consumed: 3,
-      historical: 5,
-    },
-  },
-  {
-    name: 'Ventas',
-    code: 'ventas',
-    isActive: false,
-    activeTask: null,
-    lastAudit: '2026-01-22 14:20:00',
-    artefactSummary: {
-      active: 1,
-      consumed: 2,
-      historical: 4,
-    },
-  },
-];
+// Mock data removed. Modules are now derived from API response.
 
 interface ModuleCardProps {
   module: Module;
@@ -83,7 +34,7 @@ function ModuleCard({ module }: ModuleCardProps) {
         <div className="flex gap-3 items-center">
           <IconWrapper src={imgIcon8} size="xl" />
           <div className="flex flex-col">
-            <p className="font-roboto font-semibold text-neutral-50 text-2xl">
+            <p className="font-roboto font-semibold text-neutral-50 text-2xl truncate">
               {module.name}
             </p>
             <div className="bg-surface-dark px-1.5 py-0.5 rounded w-fit">
@@ -113,14 +64,14 @@ function ModuleCard({ module }: ModuleCardProps) {
             </p>
           </div>
         ) : (
-          <p className="font-roboto font-normal text-neutral-50 text-sm">
-            No active task
+           <p className="font-roboto font-normal text-neutral-50 text-sm">
+            No active task detected
           </p>
         )}
       </div>
 
-      {/* Last Audit */}
-      <div className="border-b border-neutral-50 pb-4 w-full flex flex-col gap-2">
+       {/* Last Audit */}
+       <div className="border-b border-neutral-50 pb-4 w-full flex flex-col gap-2">
         <div className="flex gap-2 items-center">
           <IconWrapper src={imgIcon6} size="md" />
           <p className="font-roboto font-semibold text-neutral-50 text-xl">
@@ -132,43 +83,35 @@ function ModuleCard({ module }: ModuleCardProps) {
         </p>
       </div>
 
-      {/* Artefact Summary */}
-      <div className="flex flex-col gap-3 w-full">
-        <p className="font-roboto font-semibold text-neutral-50 text-xl">
-          Artefact Summary
-        </p>
-        <div className="grid grid-cols-3 gap-3 w-full">
-          <div className="flex flex-col gap-1 items-center">
-            <p className="font-roboto font-bold text-neutral-50 text-2xl text-center w-full">
-              {module.artefactSummary.active}
-            </p>
-            <p className="font-roboto font-normal text-neutral-50 text-xs text-center w-full">
-              Active
-            </p>
-          </div>
-          <div className="flex flex-col gap-1 items-center">
-            <p className="font-roboto font-bold text-neutral-50 text-2xl text-center w-full">
-              {module.artefactSummary.consumed}
-            </p>
-            <p className="font-roboto font-normal text-neutral-50 text-xs text-center w-full">
-              Consumed
-            </p>
-          </div>
-          <div className="flex flex-col gap-1 items-center">
-            <p className="font-roboto font-bold text-neutral-50 text-2xl text-center w-full">
-              {module.artefactSummary.historical}
-            </p>
-            <p className="font-roboto font-normal text-neutral-50 text-xs text-center w-full">
-              Historical
-            </p>
-          </div>
-        </div>
-      </div>
+      {/* Artefact Summary placeholder for now as backend doesn't provide this yet */}
     </Card>
   );
 }
 
+import useRepository from '../hooks/useRepository';
+
 export default function ModulesView() {
+  const { repoInfo } = useRepository();
+  const detectedModules = repoInfo.modules || [];
+
+  const modules: Module[] = detectedModules.map(name => ({
+      name: name,
+      code: name.toLowerCase().replace('_', '-'),
+      isActive: true, // simplified for MVP
+      activeTask: null,
+      lastAudit: 'Never',
+      artefactSummary: { active: 0, consumed: 0, historical: 0 }
+  }));
+
+  if (modules.length === 0) {
+      return (
+          <div className="pt-[140px] px-6 pb-8 flex flex-col gap-6 items-start w-full max-w-[1280px] mx-auto">
+               <h1 className="font-roboto font-bold leading-9 text-neutral-50 text-3xl">BudgetPro Modules</h1>
+               <p className="text-neutral-50">No modules detected. Please connect to a repository with 'scripts/' folder.</p>
+          </div>
+      );
+  }
+
   return (
     <div className="pt-[140px] px-6 pb-8 flex flex-col gap-6 items-start w-full max-w-[1280px] mx-auto">
       {/* Title */}

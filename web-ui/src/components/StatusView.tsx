@@ -10,22 +10,22 @@ const imgIcon11 = "https://www.figma.com/api/mcp/asset/19e7c6a5-7ea3-4b6e-a157-c
 const imgIcon12 = "https://www.figma.com/api/mcp/asset/3d2eb287-b3f6-438a-adff-cfd7a76cf8b3";
 
 export default function StatusView() {
-  useRepository();
+  const { repoInfo, auditReport, isLoading } = useRepository();
 
-  // Datos del sistema - estos vendrían de un hook o API real
+  // Datos del sistema derivados del estado real
   const systemStatus = {
-    activeModule: 'inventario',
+    activeModule: repoInfo.detectedProject || 'Unknown',
     activeTask: {
-      id: 'REQ-3 / Task-4',
-      status: 'In Progress',
+      id: repoInfo.activeRequirement || 'None', // Assuming activeRequirement added to repoInfo in hook
+      status: repoInfo.validationStatus || 'Unknown',
     },
-    lastAction: 'axiom focus REQ-3/Task-4',
-    lastUpdated: '2026-01-25 14:32:15',
-    suggestion: 'Consider running audit before implementing domain logic',
+    lastAction: repoInfo.lastAction || 'System Idle',
+    lastUpdated: repoInfo.lastSyncTimestamp ? new Date(repoInfo.lastSyncTimestamp).toLocaleString() : 'Never',
+    suggestion: auditReport ? `Audit found ${auditReport.summary.violationCount} violations` : 'Run audit to check system health',
     metrics: {
-      activeArtefacts: 7,
-      consumed: 12,
-      auditWarnings: 3,
+      activeArtefacts: repoInfo.modules?.length || 0, // Using modules count as proxy
+      consumed: 0,
+      auditWarnings: auditReport ? auditReport.summary.violationCount : 0,
     },
   };
 
@@ -35,6 +35,10 @@ export default function StatusView() {
       <h1 className="font-roboto font-bold leading-9 text-neutral-50 text-3xl">
         System Status
       </h1>
+      
+      {isLoading && (
+        <div className="w-full text-neutral-50 animate-pulse mb-6">Updating status...</div>
+      )}
 
       {/* First Row: Active Module and Active Task */}
       <div className="grid grid-cols-2 gap-4 w-full">

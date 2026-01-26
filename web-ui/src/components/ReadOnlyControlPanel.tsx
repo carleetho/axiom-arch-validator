@@ -18,6 +18,8 @@ export default function ReadOnlyControlPanel() {
     validationItems,
     detectedModules,
     localPath,
+    isLoading,
+    error,
     selectLocalFolder,
     clearConnection,
   } = useRepository();
@@ -37,6 +39,21 @@ export default function ReadOnlyControlPanel() {
             Local BudgetPro repository connection and validation
           </p>
         </div>
+
+        {/* Error Alert */}
+        {error && (
+            <div className="w-full bg-red-900/30 border border-red-500 text-red-100 px-4 py-3 rounded relative" role="alert">
+                <strong className="font-bold">Error: </strong>
+                <span className="block sm:inline">{error}</span>
+            </div>
+        )}
+        
+        {/* Loading Indicator */}
+        {isLoading && (
+            <div className="w-full text-neutral-50 text-center animate-pulse">
+                Processing request...
+            </div>
+        )}
 
         {/* Connection Status Card */}
         <Card className="flex flex-col items-start p-6 gap-4">

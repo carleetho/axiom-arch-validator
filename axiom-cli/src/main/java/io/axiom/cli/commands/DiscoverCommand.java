@@ -26,6 +26,9 @@ public class DiscoverCommand implements Callable<Integer> {
     @Option(names = { "--module", "-m" }, description = "Specific module to discover")
     private String module;
 
+    @Option(names = { "--path", "-p" }, description = "Path to repository")
+    private Path path;
+
     private static final AxiomLogger LOGGER = AxiomLogger.getLogger(DiscoverCommand.class);
     private final ScriptDiscovery discovery = new ScriptDiscovery();
     private final ScriptExecutor executor = new ScriptExecutor();
@@ -35,15 +38,18 @@ public class DiscoverCommand implements Callable<Integer> {
     private Path projectRoot;
 
     public DiscoverCommand() {
-        this.projectRoot = Paths.get("").toAbsolutePath();
     }
 
+    // Constructor used for testing
     public DiscoverCommand(Path projectRoot) {
         this.projectRoot = projectRoot;
     }
 
     @Override
     public Integer call() {
+        if (projectRoot == null) {
+            projectRoot = path != null ? path : Paths.get("").toAbsolutePath();
+        }
         try {
             detector.validateBudgetProRepository(projectRoot);
 
